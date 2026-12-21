@@ -683,6 +683,7 @@ export const ISLAND_MONITORING_ACTIONS: Record<PageId, EntityMonitoringAction[]>
   home: [],
   reports: [],
   settings: [],
+  'smart-assistant': [],
 };
 
 /**

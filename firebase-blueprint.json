@@ -1,0 +1,317 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Immutable backend-managed Primary Admin marker document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": ["primary_admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Application user record with account status, assigned roles, and time-based access policy. Passwords are never stored.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "Inactive", "Suspended"]
+        },
+        "roles": {
+          "type": "array",
+          "description": "Bounded list of assigned role IDs (max 20)."
+        },
+        "accessPolicy": {
+          "type": "object",
+          "description": "Start/end dates, permitted weekdays (0-6), daily hours (HH:mm), and IANA timeZone."
+        },
+        "inviteId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "status", "roles", "accessPolicy", "createdAt", "updatedAt"]
+    },
+    "UserInvite": {
+      "title": "UserInvite",
+      "description": "Primary Admin pre-authorization record allowing a specific verified email to claim their assigned roles and access policy on first sign-in without public registration.",
+      "type": "object",
+      "properties": {
+        "inviteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "Inactive", "Suspended"]
+        },
+        "roles": {
+          "type": "array",
+          "description": "Bounded list of assigned role IDs (max 20)."
+        },
+        "accessPolicy": {
+          "type": "object",
+          "description": "Pre-approved time-based access policy."
+        },
+        "claimed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["inviteId", "email", "displayName", "status", "roles", "accessPolicy", "claimed", "createdAt", "updatedAt"]
+    },
+    "Role": {
+      "title": "Role",
+      "description": "Reusable permission set referencing actual BASIS_02 PageId values and supported application actions.",
+      "type": "object",
+      "properties": {
+        "roleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "permissions": {
+          "type": "object",
+          "description": "Object containing bounded pages (PageId[]) and actions (string[]) allowlists."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["roleId", "name", "description", "permissions", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable append-only log of authentication and access events.",
+      "type": "object",
+      "properties": {
+        "logId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userEmail": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "LOGIN_SUCCESS",
+            "LOGIN_FAILED",
+            "LOGOUT",
+            "SESSION_EXPIRED",
+            "ACCESS_DENIED",
+            "AI_CHAT_REQUEST",
+            "ACCOUNT_CREATED",
+            "ACCOUNT_UPDATED",
+            "ACCOUNT_STATUS_CHANGED",
+            "ROLE_CREATED",
+            "ROLE_UPDATED",
+            "ROLE_DELETED",
+            "ROLE_ASSIGNED",
+            "ACCESS_POLICY_CHANGED"
+          ]
+        },
+        "result": {
+          "type": "string",
+          "enum": ["SUCCESS", "DENIED", "FAILURE"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Compact event metadata without passwords or tokens."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["logId", "userId", "eventType", "result", "description", "timestamp"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable append-only audit trail recording administrative mutations with before/after states.",
+      "type": "object",
+      "properties": {
+        "logId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "adminUserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "adminEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "CREATE_USER",
+            "UPDATE_USER",
+            "ACTIVATE_USER",
+            "DEACTIVATE_USER",
+            "SUSPEND_USER",
+            "CREATE_ROLE",
+            "UPDATE_ROLE",
+            "DELETE_ROLE",
+            "ASSIGN_ROLES",
+            "UPDATE_ACCESS_POLICY",
+            "CREATE_INVITE",
+            "DELETE_INVITE"
+          ]
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["USER", "ROLE", "INVITE", "ACCESS_POLICY"]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "before": {
+          "type": "object"
+        },
+        "after": {
+          "type": "object"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["logId", "adminUserId", "adminEmail", "action", "targetType", "targetId", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Immutable marker docs for the single Primary Admin."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Application user records (PII restricted to owner or Primary Admin; list restricted to Primary Admin)."
+    },
+    "/invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/UserInvite" },
+      "description": "Pre-authorized user invitations created by Primary Admin only."
+    },
+    "/roles/{roleId}": {
+      "schema": { "$ref": "#/entities/Role" },
+      "description": "Dynamic Role definitions mapping PageId values and supported actions."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Immutable append-only activity log records."
+    },
+    "/admin_audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Immutable append-only administrative change audit records (Primary Admin read-only)."
+    }
+  }
+}

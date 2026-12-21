@@ -14,6 +14,7 @@ export const translations = {
     systemOperations: 'System Operations',
     reports: 'Reports',
     settings: 'Settings',
+    smartAssistant: 'Smart AI Auditor (دستیار هوشمند)',
 
     // Header & Shell
     appTitle: 'Basis Operations Cockpit',
@@ -194,6 +195,7 @@ export const translations = {
     systemOperations: 'عملیات سیستم',
     reports: 'گزارش‌ها',
     settings: 'تنظیمات',
+    smartAssistant: 'دستیار هوشمند',
 
     // Header & Shell
     appTitle: 'مرکز کنترل عملیات Basis',

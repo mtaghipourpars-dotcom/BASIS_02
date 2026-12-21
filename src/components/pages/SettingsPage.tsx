@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { useAuth } from '../../context/AuthContext';
+import { AdminAccessSection } from '../admin/AdminAccessSection';
 import {
   Settings as SettingsIcon,
   Palette,
@@ -14,6 +16,7 @@ import { PageId } from '../../types';
 
 export const SettingsPage: React.FC = () => {
   const { settings, updateSettings, resetSettings, locale, setLocale, t } = useApp();
+  const { isPrimaryAdmin } = useAuth();
   const [profileSaved, setProfileSaved] = useState(false);
 
   const handleProfileChange = (field: string, value: string) => {
@@ -248,6 +251,9 @@ export const SettingsPage: React.FC = () => {
           Phase 1 Read-only monitoring · Deterministic fixtures · Bilingual Persian RTL / English LTR
         </div>
       </div>
+
+      {/* Primary Admin Only: User Administration & Access Management */}
+      {isPrimaryAdmin && <AdminAccessSection />}
     </div>
   );
 };

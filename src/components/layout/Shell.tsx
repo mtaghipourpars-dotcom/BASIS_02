@@ -20,8 +20,12 @@ import {
   Globe,
   RefreshCw,
   ChevronDown,
+  Sparkles,
+  Bot,
+  LogOut,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { useAuth } from '../../context/AuthContext';
 import { PageId } from '../../types';
 import { COCKPIT_HEADER_INFO } from '../../data/fixtures';
 
@@ -44,10 +48,36 @@ export const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => 
     t,
     settings,
   } = useApp();
+  const {
+    firebaseUser,
+    userRecord,
+    isPrimaryAdmin,
+    effectivePermissions,
+    canAccessPage,
+    logout,
+  } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Exact 10 Operational Islands + General destinations in approved order (Overview removed!)
-  const operationalNavItems: NavItem[] = [
+  const displayName =
+    userRecord?.displayName ||
+    firebaseUser?.displayName ||
+    firebaseUser?.email?.split('@')[0] ||
+    'User';
+  const avatarInitial = displayName.trim().charAt(0).toUpperCase() || 'U';
+  const roleLabel = isPrimaryAdmin
+    ? locale === 'fa'
+      ? 'مدیر اصلی'
+      : 'Primary Admin'
+    : userRecord?.roles?.length
+    ? locale === 'fa'
+      ? `${userRecord.roles.length} نقش`
+      : userRecord.roles.join(', ')
+    : locale === 'fa'
+    ? 'کاربر مجاز'
+    : 'Authorized User';
+
+  // 10 Operational Islands (filtered for presentation; enforced in App & server)
+  const allOperationalNavItems: NavItem[] = [
     { id: 'home', labelKey: 'home', icon: <LayoutDashboard className="w-4 h-4" /> },
     { id: 'landscape', labelKey: 'landscape', icon: <Network className="w-4 h-4" /> },
     { id: 'performance', labelKey: 'performance', icon: <Activity className="w-4 h-4" /> },
@@ -60,10 +90,12 @@ export const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => 
     { id: 'backup-recovery', labelKey: 'backupRecovery', icon: <HardDrive className="w-4 h-4" /> },
     { id: 'system-operations', labelKey: 'systemOperations', icon: <Workflow className="w-4 h-4" /> },
   ];
+  const operationalNavItems = allOperationalNavItems.filter((item) => canAccessPage(item.id));
 
-  const secondaryNavItems: NavItem[] = [
+  const allSecondaryNavItems: NavItem[] = [
     { id: 'settings', labelKey: 'settings', icon: <SettingsIcon className="w-4 h-4" /> },
   ];
+  const secondaryNavItems = allSecondaryNavItems.filter((item) => canAccessPage(item.id));
 
   return (
     <div
@@ -94,7 +126,7 @@ export const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => 
 
           <button
             type="button"
-            onClick={() => navigate('home')}
+            onClick={() => navigate(canAccessPage('home') ? 'home' : effectivePermissions.pages[0] || 'home')}
             className="flex items-center gap-2.5 text-start group cursor-pointer"
           >
             {/* SAP Blue Badge */}
@@ -134,37 +166,61 @@ export const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => 
         {/* Right: Notifications, Help, Settings, Profile & Bilingual Switcher */}
         <div className="flex items-center gap-2.5">
           {/* Notification Bell */}
-          <button
-            type="button"
-            onClick={() => navigate('alerts-events')}
-            className="relative p-1.5 rounded-lg bg-[#0e1b2e] hover:bg-[#162740] border border-[#1b2c44] text-[#8ea4be] hover:text-white transition-colors"
-            title="Notifications"
-          >
-            <Bell className="w-4 h-4" />
-            <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">
-              0
-            </span>
-          </button>
+          {canAccessPage('alerts-events') && (
+            <button
+              type="button"
+              onClick={() => navigate('alerts-events')}
+              className="relative p-1.5 rounded-lg bg-[#0e1b2e] hover:bg-[#162740] border border-[#1b2c44] text-[#8ea4be] hover:text-white transition-colors"
+              title="Notifications"
+            >
+              <Bell className="w-4 h-4" />
+              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">
+                0
+              </span>
+            </button>
+          )}
 
           {/* Help Info */}
-          <button
-            type="button"
-            onClick={() => navigate('reports')}
-            className="p-1.5 rounded-lg bg-[#0e1b2e] hover:bg-[#162740] border border-[#1b2c44] text-[#8ea4be] hover:text-white transition-colors"
-            title="Documentation"
-          >
-            <HelpCircle className="w-4 h-4" />
-          </button>
+          {canAccessPage('reports') && (
+            <button
+              type="button"
+              onClick={() => navigate('reports')}
+              className="p-1.5 rounded-lg bg-[#0e1b2e] hover:bg-[#162740] border border-[#1b2c44] text-[#8ea4be] hover:text-white transition-colors"
+              title="Documentation"
+            >
+              <HelpCircle className="w-4 h-4" />
+            </button>
+          )}
 
           {/* Settings Quick Access */}
-          <button
-            type="button"
-            onClick={() => navigate('settings')}
-            className="p-1.5 rounded-lg bg-[#0e1b2e] hover:bg-[#162740] border border-[#1b2c44] text-[#8ea4be] hover:text-white transition-colors"
-            title={t('settings')}
-          >
-            <SettingsIcon className="w-4 h-4" />
-          </button>
+          {canAccessPage('settings') && (
+            <button
+              type="button"
+              onClick={() => navigate('settings')}
+              className="p-1.5 rounded-lg bg-[#0e1b2e] hover:bg-[#162740] border border-[#1b2c44] text-[#8ea4be] hover:text-white transition-colors"
+              title={t('settings')}
+            >
+              <SettingsIcon className="w-4 h-4" />
+            </button>
+          )}
+
+          {/* Executive Smart Assistant Quick Access Button */}
+          {canAccessPage('smart-assistant') && (
+            <button
+              type="button"
+              id="nav-smart-assistant-top"
+              onClick={() => navigate('smart-assistant')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer shadow-sm ${
+                currentPage === 'smart-assistant'
+                  ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-cyan-900/50'
+                  : 'bg-gradient-to-r from-cyan-950/80 to-blue-950/80 hover:from-cyan-900 hover:to-blue-900 border border-cyan-500/40 text-cyan-300'
+              }`}
+              title="Executive AI Truth Auditor"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-cyan-300 animate-pulse" />
+              <span>{t('smartAssistant')}</span>
+            </button>
+          )}
 
           {/* Language Toggle Button (Bilingual Support: Persian RTL / English LTR) */}
           <button
@@ -178,20 +234,29 @@ export const Shell: React.FC<{ children: React.ReactNode }> = ({ children }) => 
             <span>{locale === 'en' ? 'فارسی' : 'English'}</span>
           </button>
 
-          {/* User Profile matching reference */}
-          <div className="hidden sm:flex items-center gap-2 ps-2 border-s border-[#1b2b40]">
-            <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500 to-cyan-500 flex items-center justify-center text-[#08101a] font-bold text-xs shadow-sm">
-              M
+          {/* Authenticated User Identity & Logout */}
+          <div className="flex items-center gap-2 ps-2 border-s border-[#1b2b40]">
+            <div className="hidden sm:flex w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500 to-cyan-500 items-center justify-center text-[#08101a] font-bold text-xs shadow-sm">
+              {avatarInitial}
             </div>
-            <div className="text-start leading-tight">
-              <div className="text-xs font-semibold text-white">
-                {locale === 'fa' ? COCKPIT_HEADER_INFO.userNameFa : COCKPIT_HEADER_INFO.userNameEn}
+            <div className="hidden sm:block text-start leading-tight max-w-[140px]">
+              <div className="text-xs font-semibold text-white truncate" title={firebaseUser?.email || displayName}>
+                {displayName}
               </div>
-              <div className="text-[10px] text-[#718aa6]">
-                {locale === 'fa' ? COCKPIT_HEADER_INFO.userRoleFa : COCKPIT_HEADER_INFO.userRole}
+              <div className="text-[10px] text-[#718aa6] truncate" title={roleLabel}>
+                {roleLabel}
               </div>
             </div>
-            <ChevronDown className="w-3 h-3 text-[#718aa6]" />
+            <button
+              type="button"
+              id="logoutBtn"
+              onClick={() => void logout()}
+              className="p-1.5 rounded-lg bg-[#0e1b2e] hover:bg-rose-950/70 border border-[#1b2c44] hover:border-rose-700/60 text-[#8ea4be] hover:text-rose-200 transition-colors cursor-pointer"
+              title={locale === 'fa' ? 'خروج از حساب' : 'Sign Out'}
+              aria-label={locale === 'fa' ? 'خروج از حساب' : 'Sign Out'}
+            >
+              <LogOut className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
       </header>

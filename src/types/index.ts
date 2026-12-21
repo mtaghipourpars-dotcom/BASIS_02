@@ -11,7 +11,8 @@ export type PageId =
   | 'backup-recovery'
   | 'system-operations'
   | 'reports'
-  | 'settings';
+  | 'settings'
+  | 'smart-assistant';
 
 export type Locale = 'en' | 'fa';
 
