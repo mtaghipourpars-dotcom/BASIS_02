@@ -212,16 +212,16 @@ export const LoginPage: React.FC = () => {
   return (
     <div
       dir={isFa ? 'rtl' : 'ltr'}
-      className={`min-h-screen bg-[#f4f0e8] text-[#142033] flex flex-col justify-between px-5 sm:px-8 lg:px-12 py-6 sm:py-8 ${
+      className={`min-h-screen bg-[#070e17] text-[#e2ecf8] flex flex-col justify-between px-5 sm:px-8 lg:px-12 py-6 sm:py-8 ${
         isFa ? '' : 'login-sans-en'
       }`}
     >
       <header className="w-full max-w-[1400px] mx-auto flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2.5 text-[#142033]">
-          <div className="w-9 h-9 rounded-full bg-[#142236] flex items-center justify-center text-[#f5d398]">
+        <div className="flex items-center gap-2.5 text-[#e2ecf8]">
+          <div className="w-9 h-9 rounded-full bg-[#0070f2] flex items-center justify-center text-white shadow-sm shadow-blue-950/60">
             <ArchMark className="w-4 h-4" />
           </div>
-          <span className="text-sm font-semibold tracking-tight">
+          <span className="text-sm font-semibold tracking-tight text-white">
             {isFa ? 'مرکز عملیات Basis' : 'Basis Operations'}
           </span>
         </div>
@@ -229,9 +229,9 @@ export const LoginPage: React.FC = () => {
         <button
           type="button"
           onClick={toggleLocale}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/75 hover:bg-white border border-[#ded7cb] hover:border-[#cac0b0] text-xs font-medium text-[#2c384a] shadow-[0_1px_2px_rgba(20,32,51,0.04)] transition-all duration-150 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#c99652]/35"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0e1b2e] hover:bg-[#162740] border border-[#1b2c44] hover:border-[#263a50] text-xs font-medium text-cyan-300 transition-all duration-150 cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-500/35"
         >
-          <Globe className="w-3.5 h-3.5 text-[#9a6b2e]" />
+          <Globe className="w-3.5 h-3.5 text-cyan-400" />
           <span>{isFa ? 'English' : 'فارسی'}</span>
         </button>
       </header>
@@ -239,11 +239,11 @@ export const LoginPage: React.FC = () => {
       <main className="w-full max-w-[400px] mx-auto my-auto py-10">
         <div className="login-reveal-delay-1 space-y-7">
           <div className="space-y-2.5">
-            <p className="text-sm font-medium text-[#8e6228]">
+            <p className="text-sm font-medium text-cyan-400">
               {isFa ? `${greeting}، خوش آمدید` : `${greeting} — welcome back`}
             </p>
               <h2
-                className={`text-[#142033] tracking-tight leading-[1.18] ${
+                className={`text-white tracking-tight leading-[1.18] ${
                   isFa
                     ? 'text-[28px] sm:text-[32px] font-bold'
                     : 'login-display-en text-[34px] sm:text-[40px] font-medium'
@@ -251,7 +251,7 @@ export const LoginPage: React.FC = () => {
               >
                 {isFa ? 'ورود به فضای کاری' : 'Sign in to continue'}
               </h2>
-              <p className="text-[15px] text-[#525d6d] leading-relaxed">
+              <p className="text-[15px] text-[#91a6bc] leading-relaxed">
                 {isFa
                   ? 'با ایمیل کاری و رمز عبور وارد شوید یا با حساب Google خود ادامه دهید.'
                   : 'Use your work email and password, or step right in with Google.'}
@@ -261,9 +261,9 @@ export const LoginPage: React.FC = () => {
             {errorMsg && (
               <div
                 role="alert"
-                className="p-4 rounded-2xl bg-[#fdf2f2] border border-[#f0c7c7] text-[#842029] text-sm leading-relaxed flex items-start gap-3"
+                className="p-4 rounded-2xl bg-rose-950/60 border border-rose-800/80 text-rose-200 text-sm leading-relaxed flex items-start gap-3"
               >
-                <AlertCircle className="w-4 h-4 text-[#c23a46] shrink-0 mt-1" />
+                <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-1" />
                 <span>{errorMsg}</span>
               </div>
             )}
@@ -272,9 +272,9 @@ export const LoginPage: React.FC = () => {
               <div
                 role="status"
                 aria-live="polite"
-                className="p-4 rounded-2xl bg-[#eef8f3] border border-[#badec9] text-[#1c5638] text-sm leading-relaxed flex items-start gap-3"
+                className="p-4 rounded-2xl bg-emerald-950/50 border border-emerald-800/70 text-emerald-200 text-sm leading-relaxed flex items-start gap-3"
               >
-                <CheckCircle2 className="w-4 h-4 text-[#237a4e] shrink-0 mt-1" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
                 <span>{infoMsg}</span>
               </div>
             )}
@@ -283,13 +283,13 @@ export const LoginPage: React.FC = () => {
               <div className="space-y-2 group">
                 <label
                   htmlFor="login-email"
-                  className="block text-[13px] font-semibold text-[#2b3749]"
+                  className="block text-[13px] font-semibold text-[#d9e6f3]"
                 >
                   {isFa ? 'ایمیل کاری' : 'Work email'}
                 </label>
                 <div className="relative">
                   <Mail
-                    className="absolute inset-y-0 start-4 my-auto w-[18px] h-[18px] text-[#838b96] group-focus-within:text-[#9a6b2e] transition-colors duration-150 pointer-events-none"
+                    className="absolute inset-y-0 start-4 my-auto w-[18px] h-[18px] text-[#5e7794] group-focus-within:text-cyan-400 transition-colors duration-150 pointer-events-none"
                     aria-hidden="true"
                   />
                   <input
@@ -300,7 +300,7 @@ export const LoginPage: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@company.com"
-                    className="w-full h-12 bg-white border border-[#dcd5c9] hover:border-[#c3b9a9] focus:border-[#1c304b] focus:ring-4 focus:ring-[#c99652]/18 rounded-xl ps-11 pe-4 text-[15px] text-[#142033] placeholder-[#8f96a0] shadow-[0_1px_2px_rgba(20,32,51,0.03)] transition-all duration-150 focus:outline-none"
+                    className="w-full h-12 bg-[#0d1a2d] border border-[#1b2c44] hover:border-[#263a50] focus:border-[#0070f2] focus:ring-4 focus:ring-[#0070f2]/20 rounded-xl ps-11 pe-4 text-[15px] text-[#e2ecf8] placeholder-[#5e7794] transition-all duration-150 focus:outline-none"
                   />
                 </div>
               </div>
@@ -309,7 +309,7 @@ export const LoginPage: React.FC = () => {
                 <div className="flex items-center justify-between gap-2">
                   <label
                     htmlFor="login-password"
-                    className="block text-[13px] font-semibold text-[#2b3749]"
+                    className="block text-[13px] font-semibold text-[#d9e6f3]"
                   >
                     {isFa ? 'رمز عبور' : 'Password'}
                   </label>
@@ -317,7 +317,7 @@ export const LoginPage: React.FC = () => {
                     type="button"
                     onClick={() => void handlePasswordReset()}
                     disabled={isBusy}
-                    className="text-[13px] font-medium text-[#8a5c22] hover:text-[#664112] transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:underline"
+                    className="text-[13px] font-medium text-cyan-400 hover:text-cyan-300 transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:underline"
                   >
                     {resetLoading
                       ? isFa
@@ -330,7 +330,7 @@ export const LoginPage: React.FC = () => {
                 </div>
                 <div className="relative">
                   <Lock
-                    className="absolute inset-y-0 start-4 my-auto w-[18px] h-[18px] text-[#838b96] group-focus-within:text-[#9a6b2e] transition-colors duration-150 pointer-events-none"
+                    className="absolute inset-y-0 start-4 my-auto w-[18px] h-[18px] text-[#5e7794] group-focus-within:text-cyan-400 transition-colors duration-150 pointer-events-none"
                     aria-hidden="true"
                   />
                   <input
@@ -341,7 +341,7 @@ export const LoginPage: React.FC = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={isFa ? 'رمز عبور خود را وارد کنید' : 'Enter your password'}
-                    className="w-full h-12 bg-white border border-[#dcd5c9] hover:border-[#c3b9a9] focus:border-[#1c304b] focus:ring-4 focus:ring-[#c99652]/18 rounded-xl ps-11 pe-12 text-[15px] text-[#142033] placeholder-[#8f96a0] shadow-[0_1px_2px_rgba(20,32,51,0.03)] transition-all duration-150 focus:outline-none"
+                    className="w-full h-12 bg-[#0d1a2d] border border-[#1b2c44] hover:border-[#263a50] focus:border-[#0070f2] focus:ring-4 focus:ring-[#0070f2]/20 rounded-xl ps-11 pe-12 text-[15px] text-[#e2ecf8] placeholder-[#5e7794] transition-all duration-150 focus:outline-none"
                   />
                   <button
                     type="button"
@@ -355,7 +355,7 @@ export const LoginPage: React.FC = () => {
                         ? 'نمایش رمز عبور'
                         : 'Show password'
                     }
-                    className="absolute inset-y-0 end-0 w-11 flex items-center justify-center text-[#778190] hover:text-[#142033] transition-colors duration-150 cursor-pointer focus:outline-none"
+                    className="absolute inset-y-0 end-0 w-11 flex items-center justify-center text-[#7890a8] hover:text-white transition-colors duration-150 cursor-pointer focus:outline-none"
                   >
                     {showPassword ? (
                       <EyeOff className="w-[18px] h-[18px]" />
@@ -369,15 +369,15 @@ export const LoginPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isBusy}
-                className="group w-full h-12 rounded-xl bg-[#142236] hover:bg-[#1e324d] active:scale-[0.99] text-[#faf8f4] text-[15px] font-semibold flex items-center justify-center gap-2 shadow-[0_12px_26px_-12px_rgba(20,34,54,0.65)] transition-[background-color,transform,opacity,box-shadow] duration-150 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#142236] focus:ring-offset-2 focus:ring-offset-[#f4f0e8]"
+                className="group w-full h-12 rounded-xl bg-[#0070f2] hover:bg-[#0080ff] active:scale-[0.99] text-white text-[15px] font-semibold flex items-center justify-center gap-2 shadow-[0_12px_26px_-12px_rgba(0,112,242,0.55)] transition-[background-color,transform,opacity,box-shadow] duration-150 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0070f2] focus:ring-offset-2 focus:ring-offset-[#070e17]"
               >
                 {submitting ? (
-                  <Loader2 className="w-4 h-4 animate-spin text-[#f5d398]" />
+                  <Loader2 className="w-4 h-4 animate-spin text-white" />
                 ) : (
                   <>
                     <span>{isFa ? 'ورود به محیط کار' : 'Sign in'}</span>
                     <SubmitArrow
-                      className={`w-4 h-4 text-[#f5d398] transition-transform duration-150 ${
+                      className={`w-4 h-4 text-white transition-transform duration-150 ${
                         isFa
                           ? 'group-hover:-translate-x-0.5'
                           : 'group-hover:translate-x-0.5'
@@ -389,21 +389,21 @@ export const LoginPage: React.FC = () => {
             </form>
 
             <div className="relative flex items-center" aria-hidden="true">
-              <div className="flex-1 border-t border-[#dcd5c9]" />
-              <span className="px-4 text-xs font-medium text-[#6f675b]">
+              <div className="flex-1 border-t border-[#1b2b40]" />
+              <span className="px-4 text-xs font-medium text-[#627a94]">
                 {isFa ? 'یا ادامه با' : 'or'}
               </span>
-              <div className="flex-1 border-t border-[#dcd5c9]" />
+              <div className="flex-1 border-t border-[#1b2b40]" />
             </div>
 
             <button
               type="button"
               onClick={handleGoogleSignIn}
               disabled={isBusy}
-              className="w-full h-12 rounded-xl bg-white hover:bg-[#fcfbf8] active:scale-[0.99] border border-[#dad2c5] hover:border-[#c3b9a9] text-[#1f2c3f] text-[15px] font-medium flex items-center justify-center gap-3 shadow-[0_2px_6px_-2px_rgba(20,32,51,0.06)] transition-[background-color,border-color,transform,opacity] duration-150 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#c99652]/35 focus:ring-offset-2 focus:ring-offset-[#f4f0e8]"
+              className="w-full h-12 rounded-xl bg-[#0e1b2e] hover:bg-[#162740] active:scale-[0.99] border border-[#263a50] hover:border-[#354f6b] text-[#e2ecf8] text-[15px] font-medium flex items-center justify-center gap-3 transition-[background-color,border-color,transform,opacity] duration-150 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0070f2]/40 focus:ring-offset-2 focus:ring-offset-[#070e17]"
             >
               {googleLoading ? (
-                <Loader2 className="w-4 h-4 animate-spin text-[#142236]" />
+                <Loader2 className="w-4 h-4 animate-spin text-cyan-400" />
               ) : (
                 <GoogleMark />
               )}
